@@ -131,9 +131,11 @@ export default function Deck() {
               Live site <ArrowUpRight size={15} />
             </a>
           )}
-          <a href={repoUrl(p.repos[0])} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-saffron">
-            Source on GitHub <ArrowUpRight size={15} />
-          </a>
+          {!p.privateRepo && (
+            <a href={repoUrl(p.repos[0])} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-saffron">
+              Source on GitHub <ArrowUpRight size={15} />
+            </a>
+          )}
         </div>
       </aside>
 

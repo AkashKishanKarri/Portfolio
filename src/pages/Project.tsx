@@ -11,6 +11,7 @@ import { gitdiagrams } from "@/gitdiagrams";
 import { TLink } from "@/components/Transition";
 import Reveal from "@/components/Reveal";
 import NotFound from "@/pages/NotFound";
+import PinnLab from "@/components/PinnLab";
 
 function DiagramTabs({ p }: { p: (typeof projects)[number] }) {
   const gd = gitdiagrams[p.repos[0]];
@@ -110,11 +111,15 @@ export default function Project() {
                   {p.liveUrl.replace(/^https?:\/\//, "")} <ArrowUpRight size={15} />
                 </a>
               )}
-              {p.repos.map((r) => (
-                <a key={r} href={repoUrl(r)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-saffron w-fit">
-                  github/{r.includes("/") ? r : repoName(r)} <ArrowUpRight size={15} />
-                </a>
-              ))}
+              {p.privateRepo ? (
+                <span className="text-mute">Private repository</span>
+              ) : (
+                p.repos.map((r) => (
+                  <a key={r} href={repoUrl(r)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-saffron w-fit">
+                    github/{r.includes("/") ? r : repoName(r)} <ArrowUpRight size={15} />
+                  </a>
+                ))
+              )}
             </dd>
           </div>
         </dl>
@@ -128,6 +133,25 @@ export default function Project() {
         <div data-r className="label text-mute pt-2">(Overview)</div>
         <p data-r className="text-[clamp(1.4rem,2.7vw,2.4rem)] leading-[1.22] tracking-[-0.01em]">{p.details}</p>
       </Reveal>
+
+      {p.slug === "pinn-solver" && (
+        <section className="px-5 md:px-10 pb-24 md:pb-36">
+          <div className="grid md:grid-cols-[1fr_3fr] gap-8 border-t border-edge pt-8 mb-10">
+            <div className="label text-mute pt-2">(Try it here)</div>
+            <div>
+              <h2 className="font-bold semi text-[clamp(2rem,4.4vw,4rem)] leading-[0.92] tracking-[-0.01em]">
+                The core idea, <span className="font-serif italic font-normal text-saffron">in your browser</span>
+              </h2>
+              <p className="mt-5 max-w-[60ch] text-chalk/60 leading-relaxed">
+                The real solver runs PyTorch on a server. This is its smallest piece rebuilt in TypeScript: the same
+                built-in initial conditions and the same causal time-marching idea, training live. The dashed line is
+                the exact answer, there only so you can see it get there.
+              </p>
+            </div>
+          </div>
+          <PinnLab compact />
+        </section>
+      )}
 
       <section className="px-5 md:px-10 pb-24 md:pb-36">
         <div className="grid md:grid-cols-[1fr_3fr] gap-8 border-t border-edge pt-8">

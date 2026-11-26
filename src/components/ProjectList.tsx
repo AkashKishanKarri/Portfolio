@@ -63,7 +63,7 @@ export default function ProjectList({ items }: { items: Project[] }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const gl = useRef<HoverGL | null>(null);
   const key = items.map((p) => p.slug).join();
-  const commits = useLatestCommits(all.map((p) => p.repos[0]));
+  const commits = useLatestCommits(all.filter((p) => !p.privateRepo).map((p) => p.repos[0]));
   const rows = useRef<Record<string, HTMLLIElement | null>>({});
   const titles = useRef<Record<string, HTMLSpanElement | null>>({});
   const [nodeY, setNodeY] = useState<Record<string, number>>({});

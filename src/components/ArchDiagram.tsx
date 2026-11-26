@@ -242,7 +242,7 @@ export default function ArchDiagram({ diagram, compact = false, className = "" }
             {hoveredNode?.path ? (
               <span className="text-saffron">{`${hoveredNode.repo ?? diagram.repo}/${hoveredNode.path} ↗`}</span>
             ) : (
-              "Hover a box · click to open its source"
+              diagram.nodes.some((n) => n.path) ? "Hover a box · click to open its source" : "Hover a box to trace its connections"
             )}
           </span>
         </div>

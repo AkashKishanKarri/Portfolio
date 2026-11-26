@@ -1,0 +1,75 @@
+flowchart TD
+
+subgraph group_if["Interfaces"]
+  node_ui["React UI<br/>KaTeX + Plotly<br/>[frontend/src/App.jsx]"]
+  node_cli["Command line<br/>[__main__.py]"]
+  node_api["FastAPI + job queue<br/>[api.py]"]
+end
+
+subgraph group_core["Numerical core"]
+  node_expr["Restricted grammar<br/>[expr.py]"]
+  node_parser["Validate + classify<br/>[parser.py]"]
+  node_spec["EquationSpec, Condition<br/>[spec.py]"]
+  node_strategy["Rule table R1-R9<br/>[strategy.py]"]
+  node_solver["Control loop<br/>[solver.py]"]
+  node_pinn["MLP + hard constraints<br/>[pinn.py]"]
+  node_train["Adam, L-BFGS, RAR,<br/>time-marching, gPINN<br/>[training.py]"]
+end
+
+subgraph group_check["Validation and provenance"]
+  node_refs["SciPy IVP/BVP,<br/>finite differences<br/>[references.py]"]
+  node_valid["Thresholds on fresh points<br/>[validation.py]"]
+  node_report["report.json, md, png<br/>[report.py]"]
+  node_runs[("runs/&lt;id&gt;/")]
+end
+
+subgraph group_ops["Benchmarks and deploy"]
+  node_bench["9 problems x A-E x 3 seeds<br/>[benchmarks.py]"]
+  node_docker["Dockerfile, render.yaml"]
+  node_vercel["Vercel UI proxy<br/>[frontend/vercel.json]"]
+end
+
+node_ui -->|"REST JSON"| node_api
+node_vercel --> node_ui
+node_cli --> node_solver
+node_api --> node_solver
+node_solver --> node_parser
+node_parser --> node_expr
+node_parser --> node_spec
+node_solver --> node_strategy
+node_solver --> node_train
+node_train --> node_pinn
+node_train --> node_valid
+node_valid -->|"fail: refine / retry"| node_train
+node_solver --> node_refs
+node_refs --> node_valid
+node_valid --> node_report
+node_report --> node_runs
+node_bench --> node_solver
+node_docker --> node_api
+
+click node_ui "https://github.com/AkashKishanKarri/pinn-solver/blob/main/frontend/src/App.jsx"
+click node_cli "https://github.com/AkashKishanKarri/pinn-solver/blob/main/pinnsolver/__main__.py"
+click node_api "https://github.com/AkashKishanKarri/pinn-solver/blob/main/pinnsolver/api.py"
+click node_expr "https://github.com/AkashKishanKarri/pinn-solver/blob/main/pinnsolver/expr.py"
+click node_parser "https://github.com/AkashKishanKarri/pinn-solver/blob/main/pinnsolver/parser.py"
+click node_spec "https://github.com/AkashKishanKarri/pinn-solver/blob/main/pinnsolver/spec.py"
+click node_strategy "https://github.com/AkashKishanKarri/pinn-solver/blob/main/pinnsolver/strategy.py"
+click node_solver "https://github.com/AkashKishanKarri/pinn-solver/blob/main/pinnsolver/solver.py"
+click node_pinn "https://github.com/AkashKishanKarri/pinn-solver/blob/main/pinnsolver/pinn.py"
+click node_train "https://github.com/AkashKishanKarri/pinn-solver/blob/main/pinnsolver/training.py"
+click node_refs "https://github.com/AkashKishanKarri/pinn-solver/blob/main/pinnsolver/references.py"
+click node_valid "https://github.com/AkashKishanKarri/pinn-solver/blob/main/pinnsolver/validation.py"
+click node_report "https://github.com/AkashKishanKarri/pinn-solver/blob/main/pinnsolver/report.py"
+click node_bench "https://github.com/AkashKishanKarri/pinn-solver/blob/main/pinnsolver/benchmarks.py"
+click node_docker "https://github.com/AkashKishanKarri/pinn-solver/blob/main/Dockerfile"
+click node_vercel "https://github.com/AkashKishanKarri/pinn-solver/blob/main/frontend/vercel.json"
+
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+class node_ui,node_cli,node_api toneBlue
+class node_solver,node_train,node_pinn,node_strategy,node_parser,node_expr,node_spec toneAmber
+class node_refs,node_valid,node_report,node_runs toneMint
+class node_bench,node_docker,node_vercel toneRose

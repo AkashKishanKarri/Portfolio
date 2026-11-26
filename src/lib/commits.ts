@@ -3,9 +3,11 @@ import { ghRepo } from "@/lib/github";
 
 export type Commit = { sha: string; date: string };
 
-// Snapshot of each repo's latest commit (Oct 2026). The live GitHub API refreshes it in the
+// Snapshot of each repo's latest commit (Nov 2026). The live GitHub API refreshes it in the
 // browser; this is the fallback when the API is rate-limited or offline.
 const SNAPSHOT: Record<string, Commit> = {
+  "bharat-without": { sha: "24454b8", date: "2026-11-10" },
+  "bpm-brawl": { sha: "e70dfb8", date: "2026-11-08" },
   DL_Backend: { sha: "b05781e", date: "2026-08-21" },
   CXRRRR: { sha: "ebcf82f", date: "2026-08-21" },
   MDC_official_demo: { sha: "900050e", date: "2026-03-31" },

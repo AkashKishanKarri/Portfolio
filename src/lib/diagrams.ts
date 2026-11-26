@@ -290,4 +290,110 @@ const gmun: Diagram = {
   ],
 };
 
-export const diagrams = { gmun, ideasprint, attendance, cxr, mdc, prodvis, shiftflow, vitalVault, grading };
+const bpmBrawl: Diagram = {
+  repo: "bpm-brawl",
+  nodes: [
+    { id: "screens", label: "Screens.jsx", sub: "picker · VS · results", x: 40, y: 60, kind: "client", path: "src/ui/Screens.jsx" },
+    { id: "app", label: "App.jsx", sub: "screens · WebGL guard", x: 220, y: 60, w: 170, kind: "client", path: "src/App.jsx" },
+    { id: "hook", label: "useEngine.js", sub: "React ↔ engine state", x: 410, y: 60, w: 170, kind: "code", path: "src/game/useEngine.js" },
+    { id: "stage", label: "Stage3D.jsx", sub: "R3F · bloom · shockwave", x: 600, y: 60, w: 170, kind: "client", path: "src/stage/Stage3D.jsx" },
+    { id: "build", label: "buildStage.js", sub: "LED wall · lasers", x: 790, y: 60, w: 150, kind: "code", path: "src/stage/buildStage.js" },
+    { id: "library", label: "Song library", sub: "hits · search · files", x: 40, y: 220, kind: "code", path: "src/game/engine.js" },
+    { id: "analysis", label: "Beat & mass analysis", sub: "BPM · bass · punch", x: 220, y: 220, w: 170, kind: "code", path: "src/game/engine.js" },
+    { id: "combat", label: "Combat loop", sub: "hit per beat · drops", x: 410, y: 220, w: 170, kind: "server", path: "src/game/engine.js" },
+    { id: "fighters", label: "2D fighters", sub: "canvas skeleton layer", x: 600, y: 220, w: 170, kind: "client", path: "src/game/engine.js" },
+    { id: "mix", label: "Mix recorder", sub: "save the match audio", x: 790, y: 220, w: 150, kind: "data", path: "src/game/engine.js" },
+    { id: "itunes", label: "iTunes Search", sub: "30-second previews", x: 40, y: 380, kind: "ext" },
+    { id: "audio", label: "Web Audio", sub: "P1 left · P2 right ear", x: 315, y: 380, w: 170, kind: "ext" },
+    { id: "classic", label: "classic.html", sub: "single-file original", x: 790, y: 380, w: 150, kind: "code", path: "public/classic.html" },
+  ],
+  groups: [
+    { label: "React 19 + React Three Fiber · Vite on Vercel", ids: ["screens", "app", "hook", "stage", "build"] },
+    { label: "engine.js · owns the clock", ids: ["library", "analysis", "combat", "fighters", "mix"] },
+    { label: "Browser & external", ids: ["itunes", "audio", "classic"] },
+  ],
+  edges: [
+    { from: "screens", to: "library", label: "pick a song" },
+    { from: "hook", to: "combat", label: "state" },
+    { from: "stage", to: "build" },
+    { from: "combat", to: "stage", label: "advance() each frame" },
+    { from: "library", to: "itunes", label: "search" },
+    { from: "library", to: "analysis" },
+    { from: "analysis", to: "combat" },
+    { from: "combat", to: "fighters" },
+    { from: "combat", to: "audio", label: "both songs" },
+    { from: "audio", to: "mix", label: "record" },
+  ],
+};
+
+// The repo is private, so the boxes name real files but do not link out.
+const bharat: Diagram = {
+  repo: "bharat-without",
+  nodes: [
+    { id: "search", label: "SearchBox", sub: "fuzzy search · Fuse.js", x: 40, y: 60, kind: "client" },
+    { id: "map", label: "Map controller", sub: "MapLibre globe · terrain", x: 220, y: 60, kind: "client" },
+    { id: "scenario", label: "ScenarioPanel", sub: "effects · Why? drawer", x: 400, y: 60, kind: "client" },
+    { id: "timeline", label: "TimelineBar", sub: "day 0 → 100 years", x: 580, y: 60, kind: "client" },
+    { id: "compare", label: "CompareView", sub: "before / after swipe", x: 760, y: 60, kind: "client" },
+    { id: "store", label: "store.ts", sub: "Zustand · shareable URLs", x: 40, y: 220, kind: "code" },
+    { id: "routing", label: "routing.ts", sub: "river-graph traversal", x: 260, y: 220, kind: "code" },
+    { id: "run", label: "run.ts", sub: "Web Worker · 200-member ensemble", x: 470, y: 220, w: 210, kind: "server" },
+    { id: "climate", label: "Climate modules", sub: "microclimate · recycling", x: 740, y: 220, w: 180, kind: "code" },
+    { id: "packs", label: ".bwpk packs", sub: "H3 grids · river graph", x: 220, y: 380, kind: "data" },
+    { id: "pipeline", label: "Python pipeline", sub: "open geodata · 14 steps", x: 460, y: 380, w: 180, kind: "server" },
+    { id: "tiles", label: "PMTiles", sub: "tiles over range requests", x: 720, y: 380, w: 180, kind: "data" },
+  ],
+  groups: [
+    { label: "React 19 + MapLibre GL · static site on Vercel", ids: ["search", "map", "scenario", "timeline", "compare"] },
+    { label: "Simulation engine · pure TypeScript", ids: ["store", "routing", "run", "climate"] },
+    { label: "Data · precomputed once from HydroRIVERS, GHS-POP, WorldClim, DEM", ids: ["packs", "pipeline", "tiles"] },
+  ],
+  edges: [
+    { from: "search", to: "store", label: "select" },
+    { from: "map", to: "store", label: "view state" },
+    { from: "scenario", to: "run", label: "remove" },
+    { from: "run", to: "routing" },
+    { from: "run", to: "climate" },
+    { from: "run", to: "packs", label: "typed arrays" },
+    { from: "pipeline", to: "packs" },
+    { from: "pipeline", to: "tiles" },
+  ],
+};
+
+const pinn: Diagram = {
+  repo: "pinn-solver",
+  nodes: [
+    { id: "ui", label: "React UI", sub: "KaTeX · Plotly · live checks", x: 60, y: 60, kind: "client", path: "frontend/src/App.jsx" },
+    { id: "cli", label: "CLI", sub: "python -m pinnsolver", x: 300, y: 60, kind: "client", path: "pinnsolver/__main__.py" },
+    { id: "api", label: "api.py", sub: "FastAPI · job queue", x: 540, y: 60, kind: "server", path: "pinnsolver/api.py" },
+    { id: "bench", label: "benchmarks.py", sub: "9 problems × A–E × 3 seeds", x: 760, y: 60, w: 180, kind: "code", path: "pinnsolver/benchmarks.py" },
+    { id: "parser", label: "expr.py + parser.py", sub: "own grammar · no eval", x: 40, y: 220, w: 180, kind: "code", path: "pinnsolver/expr.py" },
+    { id: "strategy", label: "strategy.py", sub: "rule table R1–R9", x: 250, y: 220, kind: "code", path: "pinnsolver/strategy.py" },
+    { id: "solver", label: "solver.py", sub: "the control loop", x: 440, y: 220, kind: "server", path: "pinnsolver/solver.py" },
+    { id: "train", label: "training.py + pinn.py", sub: "Adam → L-BFGS · RAR · gPINN", x: 640, y: 220, w: 210, kind: "server", path: "pinnsolver/training.py" },
+    { id: "refs", label: "references.py", sub: "SciPy IVP / BVP · FD", x: 120, y: 380, kind: "code", path: "pinnsolver/references.py" },
+    { id: "valid", label: "validation.py", sub: "fresh points · thresholds", x: 370, y: 380, kind: "code", path: "pinnsolver/validation.py" },
+    { id: "report", label: "report.py", sub: "json · md · csv · png", x: 600, y: 380, kind: "code", path: "pinnsolver/report.py" },
+    { id: "runs", label: "runs/<id>/", sub: "provenance on disk", x: 800, y: 380, w: 140, kind: "data" },
+  ],
+  groups: [
+    { label: "Interfaces · Vercel UI → self-hosted solver", ids: ["ui", "cli", "api", "bench"] },
+    { label: "Numerical core · PyTorch float64", ids: ["parser", "strategy", "solver", "train"] },
+    { label: "Honesty layer", ids: ["refs", "valid", "report", "runs"] },
+  ],
+  edges: [
+    { from: "ui", to: "api", label: "REST" },
+    { from: "cli", to: "solver" },
+    { from: "api", to: "solver", label: "solve()" },
+    { from: "bench", to: "solver" },
+    { from: "solver", to: "parser", label: "parse" },
+    { from: "solver", to: "strategy", label: "pick" },
+    { from: "solver", to: "train", label: "train" },
+    { from: "train", to: "valid", label: "check" },
+    { from: "solver", to: "refs", label: "reference" },
+    { from: "valid", to: "report" },
+    { from: "report", to: "runs" },
+  ],
+};
+
+export const diagrams = { pinn, bharat, bpmBrawl, gmun, ideasprint, attendance, cxr, mdc, prodvis, shiftflow, vitalVault, grading };

@@ -153,3 +153,37 @@ textarea:focus-visible,
   }
 }
 
+
+/* ---------- PINN lab sliders ---------- */
+.lab-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+.lab-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #2a2a2a;
+}
+.lab-range::-moz-range-track {
+  height: 2px;
+  background: #2a2a2a;
+}
+.lab-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #0d0d0d;
+  border: 2px solid #ffb547;
+}
+.lab-range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0d0d0d;
+  border: 2px solid #ffb547;
+}
+

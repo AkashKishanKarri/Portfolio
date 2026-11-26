@@ -1,0 +1,61 @@
+flowchart TD
+
+subgraph group_ui["React UI"]
+  node_app["App shell<br/>[App.jsx]"]
+  node_screens["Title, picker, VS, results<br/>[Screens.jsx]"]
+  node_hook["Engine subscription<br/>[useEngine.js]"]
+end
+
+subgraph group_stage["3D stage"]
+  node_stage["R3F canvas + post-processing<br/>[Stage3D.jsx]"]
+  node_build["Scene graph: LED wall, beams, lasers<br/>[buildStage.js]"]
+end
+
+subgraph group_engine["Game engine"]
+  node_library["Song library"]
+  node_analysis["Beat and mass analysis"]
+  node_combat["Combat loop"]
+  node_fighters["2D fighter layer"]
+  node_mix["Mix recorder"]
+end
+
+subgraph group_ext["Browser and external"]
+  node_itunes[("iTunes Search previews")]
+  node_audio[("Web Audio")]
+  node_classic["Single-file original<br/>[classic.html]"]
+end
+
+node_app --> node_screens
+node_app --> node_stage
+node_screens --> node_hook
+node_hook -->|"state"| node_combat
+node_screens -->|"pick a song"| node_library
+node_library -->|"search"| node_itunes
+node_library --> node_analysis
+node_analysis -->|"beats + mass"| node_combat
+node_combat --> node_fighters
+node_combat -->|"advance() each frame"| node_stage
+node_stage --> node_build
+node_combat -->|"both songs"| node_audio
+node_audio -->|"record"| node_mix
+
+click node_app "https://github.com/AkashKishanKarri/bpm-brawl/blob/main/src/App.jsx"
+click node_screens "https://github.com/AkashKishanKarri/bpm-brawl/blob/main/src/ui/Screens.jsx"
+click node_hook "https://github.com/AkashKishanKarri/bpm-brawl/blob/main/src/game/useEngine.js"
+click node_stage "https://github.com/AkashKishanKarri/bpm-brawl/blob/main/src/stage/Stage3D.jsx"
+click node_build "https://github.com/AkashKishanKarri/bpm-brawl/blob/main/src/stage/buildStage.js"
+click node_library "https://github.com/AkashKishanKarri/bpm-brawl/blob/main/src/game/engine.js"
+click node_analysis "https://github.com/AkashKishanKarri/bpm-brawl/blob/main/src/game/engine.js"
+click node_combat "https://github.com/AkashKishanKarri/bpm-brawl/blob/main/src/game/engine.js"
+click node_fighters "https://github.com/AkashKishanKarri/bpm-brawl/blob/main/src/game/engine.js"
+click node_mix "https://github.com/AkashKishanKarri/bpm-brawl/blob/main/src/game/engine.js"
+click node_classic "https://github.com/AkashKishanKarri/bpm-brawl/blob/main/public/classic.html"
+
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+class node_app,node_screens,node_hook toneBlue
+class node_stage,node_build toneAmber
+class node_library,node_analysis,node_combat,node_fighters,node_mix toneMint
+class node_itunes,node_audio,node_classic toneRose

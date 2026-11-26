@@ -28,6 +28,7 @@ export type Project = {
   thumb?: string; // preview image when there are no screenshots
   details: string;
   repos: string[]; // GitHub repo names, first one is the primary
+  privateRepo?: boolean; // source is not public: show no GitHub links and skip live commit lookups
   diagram: Diagram;
   tint: string; // accent behind the project's screenshots
   liveUrl?: string;
@@ -36,6 +37,79 @@ export type Project = {
 export const categories: Category[] = ["Web", "AI / ML", "Tools"];
 
 export const projects: Project[] = [
+  {
+    slug: "pinn-solver",
+    title: "PINN Solver: an Honest Differential Equation Solver",
+    short: "PINN Solver",
+    summary: "Type an ODE or PDE in plain maths; a physics-informed neural network solves it, checks itself, and says so when it fails.",
+    category: "AI / ML",
+    year: "2026",
+    role: "Capstone · numerics, API + UI",
+    featured: true,
+    bullets: [
+      "Type an equation the way you would write it (u'' + 4u = 0, ∂u/∂t = 0.1 ∂²u/∂x²) and the solver parses it with its own recursive-descent grammar (no eval, no SymPy on user text), classifies it, and rejects anything it cannot honestly solve, with the reason.",
+      "A visible rule table (R1–R9) picks the network, collocation points and tricks for each problem, then trains a float64 PyTorch PINN with exact hard constraints, Adam → L-BFGS, residual-based adaptive points, causal time-marching and gPINN.",
+      "Every result is validated on fresh points against an exact or SciPy / finite-difference reference with pre-declared thresholds. If the PINN misses them, it retries, then falls back to the classical solver and labels the answer as NOT the PINN.",
+      "Benchmarked 9 problems × 5 configurations × 3 seeds under equal time and point budgets: the adaptive solver met its thresholds on all 27 runs of 8 of the 9 problems, including logistic growth, where the baselines manage at most 1 run in 3. Ships with 138 tests, a FastAPI job queue, a React + KaTeX + Plotly UI, a CLI and Docker.",
+    ],
+    tags: ["Python", "PyTorch", "SciPy", "FastAPI", "React", "KaTeX", "Plotly", "Docker"],
+    photos: ["/projects/pinn1.jpg", "/projects/pinn2.jpg", "/projects/pinn3.jpg"],
+    details:
+      "Physics-informed neural networks are easy to demo and easy to oversell: a small loss is not a correct answer. This solver is built around that. It only accepts problems it can check, pre-declares what 'good enough' means before training, validates on points it never trained on, and reports every failed attempt. When the network cannot meet the bar, you get the numerical solution, clearly labelled. The interesting part is the control loop: refine where the residual is large, march through time when an ordinary PINN drifts to the wrong equilibrium, and try gPINN on steep fronts only when it pays for itself. The UI runs on Vercel and talks to the solver on a self-hosted machine.",
+    repos: ["pinn-solver"],
+    diagram: diagrams.pinn,
+    tint: "#2BB5A0",
+    liveUrl: "https://pinnsolver.vercel.app",
+  },
+  {
+    slug: "bharat-without",
+    title: "Bharat Without: India Geography Removal Simulator",
+    short: "Bharat Without",
+    summary: "Remove a river, lake, desert or mountain range from India and see the modelled effects on water, climate and people over 100 years.",
+    category: "Web",
+    year: "2026",
+    role: "Solo · simulation engine + data pipeline",
+    featured: true,
+    bullets: [
+      "Built a 3D map of India on MapLibre where you can search or click any river system, lake, desert, range or wetland, remove it, and scrub a timeline from day 0 to 100 years to watch the modelled effects spread.",
+      "Wrote the simulation engine in pure TypeScript running in a Web Worker: river-graph routing, groundwater, microclimate, moisture recycling and population accounting on H3 grids, with a 200-member Latin-hypercube ensemble so every number comes with a P10–P90 range and a confidence level.",
+      "Every result has a Why? drawer that traces it back to the causal chain, the formula, each uncertain input and the datasets behind it, plus multi-removal, a before/after swipe, a cascade diagram and CSV / JSON export.",
+      "Built a 14-step Python pipeline that turns open geodata (HydroRIVERS, HydroLAKES, GHS-POP, WorldCover, WorldClim, Copernicus DEM, OpenStreetMap) into PMTiles and a compact binary column format that maps straight onto JS typed arrays.",
+    ],
+    tags: ["TypeScript", "React 19", "MapLibre GL", "Web Workers", "H3", "Python", "PMTiles"],
+    photos: ["/projects/bharat1.jpg", "/projects/bharat2.jpg", "/projects/bharat3.jpg", "/projects/bharat4.jpg", "/projects/bharat5.jpg"],
+    details:
+      "What would India look like without the Godavari, the Thar or the Western Ghats? Bharat Without is a scenario model for education, not a forecast, that tries to answer that honestly. The heavy GIS work happens once in a Python pipeline; the browser only does graph traversal and per-cell arithmetic, so removing the Ganga's 64,671 reaches still runs in a worker without a server. Parameters are distributions rather than single values, so the uncertainty is propagated through the model instead of added on top, and effects that rest on published climate experiments rather than data are labelled as speculative. It is a static site on Vercel with no API keys.",
+    repos: ["bharat-without"],
+    privateRepo: true,
+    diagram: diagrams.bharat,
+    tint: "#37D0C6",
+    liveUrl: "https://bharat-without.vercel.app",
+  },
+  {
+    slug: "bpm-brawl",
+    title: "BPM Brawl",
+    short: "BPM Brawl",
+    summary: "A rhythm fighter where you don't fight, your song does: every beat is a hit, and the heavier song hits harder.",
+    category: "Web",
+    year: "2026",
+    role: "Solo · game, audio analysis + 3D",
+    featured: true,
+    bullets: [
+      "Built a browser fighting game where each player picks a real song and their fighter throws a hit on every beat it hears, over five 20-second rounds or until a knockout, for two players or against a CPU.",
+      "Wrote the audio analysis from scratch on the Web Audio API: tempo and beat phase from autocorrelation of the onset envelope, and a song-mass score from bass weight, loudness and punch that decides how hard each hit lands.",
+      "Both songs play at once, player 1 in the left ear and player 2 in the right, and the finished match can be saved as a mix. Songs come from a hit list of Telugu, Bollywood and Punjabi tracks, search over iTunes 30-second previews, or your own files.",
+      "Rebuilt the stage in 3D with React Three Fiber: an LED wall, moving-head beams, lasers on drops, and post-processing with bloom, shockwaves and chromatic aberration, with automatic quality scaling and a 2D fallback when WebGL is unavailable.",
+    ],
+    tags: ["React 19", "Three.js", "React Three Fiber", "Web Audio API", "Canvas", "Vite"],
+    photos: ["/projects/bpm1.jpg", "/projects/bpm2.jpg", "/projects/bpm3.jpg", "/projects/bpm4.jpg", "/projects/bpm5.jpg"],
+    details:
+      "BPM Brawl started as a single HTML file and an idea: what if the song did the fighting? Each track is measured in the browser for its tempo and for how heavy it is, so a bass-heavy track with big drops beats a lighter one, and drops land as big kicks. The game engine owns the clock and steps the React Three Fiber stage itself on every frame, which keeps the 2D fighters and the 3D concert stage in sync with the music. The original single-file version still ships alongside the React rebuild.",
+    repos: ["bpm-brawl"],
+    diagram: diagrams.bpmBrawl,
+    tint: "#FF2F92",
+    liveUrl: "https://bpm-brawl.vercel.app",
+  },
   {
     slug: "gmun-platform",
     title: "GMUN 5.0 Website & Registration Platform",
