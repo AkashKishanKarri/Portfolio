@@ -7,7 +7,7 @@ import { createHoverGL, type HoverGL } from "@/lib/hoverGL";
 import { useLatestCommits, formatDate } from "@/lib/commits";
 import type { Category } from "@/lib/data";
 
-const COLS = "lg:grid-cols-[4rem_1fr_9rem_15rem_4rem_2.5rem]";
+const COLS = "lg:grid-cols-[3rem_minmax(0,1fr)_14rem_8.5rem_2.25rem]";
 
 // one lane per category, like branches in `git log --graph`
 const LANES: Record<Category, { x: number; color: string; name: string }> = {
@@ -57,6 +57,8 @@ function Graph({ lane, from, y, last, lit, hot }: { lane: Category; from: Catego
 
 // A typographic index drawn as `git log --graph`. Hover: the name flips like a split-flap
 // and a WebGL screenshot bends after the cursor. Click: the full case study.
+export { LANES };
+
 export default function ProjectList({ items }: { items: Project[] }) {
   const [hover, setHover] = useState<string | null>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -119,28 +121,6 @@ export default function ProjectList({ items }: { items: Project[] }) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 mb-6 font-mono text-[12px] text-mute">
-        <span>
-          <span className="text-saffron">$</span> git log --graph --all <span className="text-chalk/30">— live from GitHub</span>
-        </span>
-        <span className="flex gap-5">
-          {Object.values(LANES).map((l) => (
-            <span key={l.name} className="inline-flex items-center gap-2">
-              <span className="w-4 h-[2px]" style={{ background: l.color }} />
-              {l.name}
-            </span>
-          ))}
-        </span>
-      </div>
-      <div className={`hidden lg:grid ${COLS} gap-8 label text-mute pb-4 border-b border-edge`}>
-        <span>Graph</span>
-        <span>Project</span>
-        <span>Type</span>
-        <span>Stack</span>
-        <span className="text-right">Year</span>
-        <span />
-      </div>
-
       <ul ref={list} onMouseLeave={() => setHover(null)}>
         {items.map((p, i) => {
           const c = commits[p.repos[0]];
@@ -160,7 +140,7 @@ export default function ProjectList({ items }: { items: Project[] }) {
               <TLink
                 to={`/work/${p.slug}`}
                 onMouseEnter={() => setHover(p.slug)}
-                className={`group grid grid-cols-[3rem_1fr_auto] ${COLS} gap-x-4 lg:gap-x-8 items-baseline py-7 md:py-9 transition-opacity duration-500 ${
+                className={`group grid grid-cols-[3rem_1fr_auto] ${COLS} gap-x-4 lg:gap-x-8 items-center py-5 md:py-6 transition-opacity duration-500 ${
                   dim ? "lg:opacity-30" : ""
                 }`}
               >
@@ -168,22 +148,20 @@ export default function ProjectList({ items }: { items: Project[] }) {
                 <span className="min-w-0">
                   <span
                     ref={(el) => (titles.current[p.slug] = el)}
-                    className={`block font-bold semi text-[clamp(1.9rem,4.2vw,3.6rem)] leading-[0.95] tracking-[-0.025em] whitespace-nowrap overflow-hidden text-ellipsis transition-[transform,color] duration-500 ease-expo group-hover:translate-x-2 ${
-                      "group-hover:text-saffron"
-                    }`}
+                    className="block font-bold semi text-[clamp(1.6rem,2.7vw,2.45rem)] leading-[1] tracking-[-0.02em] whitespace-nowrap overflow-hidden text-ellipsis transition-[transform,color] duration-500 ease-expo group-hover:translate-x-1.5 group-hover:text-saffron"
                   >
                     <Scramble text={p.short} run={hover === p.slug} />
                   </span>
-                  <span className="block mt-3 text-chalk/55 text-[15px] leading-snug max-w-[56ch]">{p.summary}</span>
-                  {c && (
-                    <span className="block mt-3 font-mono text-[11.5px] text-mute">
-                      <span style={{ color: LANES[p.category].color }}>{c.sha}</span>
-                      <span className="text-chalk/25"> on </span>
-                      {LANES[p.category].name}
-                      <span className="text-chalk/25"> · </span>
-                      {formatDate(c.date)}
-                    </span>
-                  )}
+                  <span className="block mt-1.5 text-chalk/55 text-[14.5px] leading-snug lg:truncate">{p.summary}</span>
+                  <span className="lg:hidden block mt-2 font-mono text-[11px] text-mute">
+                    {c ? (
+                      <>
+                        <span style={{ color: LANES[p.category].color }}>{c.sha}</span> · {formatDate(c.date)}
+                      </>
+                    ) : (
+                      p.year
+                    )}
+                  </span>
                 </span>
                 <span
                   className="lg:hidden w-9 h-9 rounded-full border border-edge flex items-center justify-center transition-transform duration-500 group-hover:-rotate-45"
@@ -191,9 +169,17 @@ export default function ProjectList({ items }: { items: Project[] }) {
                 >
                   →
                 </span>
-                <span className="hidden lg:block text-chalk/70 text-[15px]">{p.category}</span>
-                <span className="hidden lg:block text-chalk/70 text-[15px]">{p.tags.slice(0, 3).join(", ")}</span>
-                <span className="hidden lg:block label text-mute text-right">{p.year}</span>
+                <span className="hidden lg:block text-chalk/60 text-[14px] leading-snug">{p.tags.slice(0, 3).join(" · ")}</span>
+                <span className="hidden lg:block font-mono text-[11.5px] text-mute leading-relaxed">
+                  {c ? (
+                    <>
+                      <span className="block" style={{ color: LANES[p.category].color }}>{c.sha}</span>
+                      <span className="block">{formatDate(c.date)}</span>
+                    </>
+                  ) : (
+                    <span className="block">{p.year} · private</span>
+                  )}
+                </span>
                 <span
                   className="hidden lg:flex w-9 h-9 rounded-full border border-edge items-center justify-center justify-self-end transition-all duration-500 group-hover:bg-saffron group-hover:border-saffron group-hover:text-night group-hover:-rotate-45"
                   aria-hidden
