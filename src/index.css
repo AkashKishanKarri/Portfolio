@@ -133,16 +133,12 @@ textarea:focus-visible,
 }
 
 
-/* ---------- GitDiagram (mermaid) ---------- */
-/* mermaid uses a .label class too; keep the site's mono label style out of it */
-.gd-host foreignObject {
-  overflow: visible;
+/* ---------- System design: async links crawl ---------- */
+.sd-async {
+  animation: sd-crawl 1.2s linear infinite;
 }
-.gd-host .label {
-  font-family: inherit;
-  font-size: inherit;
-  text-transform: none;
-  letter-spacing: normal;
+@keyframes sd-crawl {
+  to { stroke-dashoffset: -18; }
 }
 
 @media (prefers-reduced-motion: reduce) {

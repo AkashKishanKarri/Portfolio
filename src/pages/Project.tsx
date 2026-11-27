@@ -6,19 +6,19 @@ import { projects, repoUrl } from "@/lib/data";
 import { repoName } from "@/lib/github";
 import ArchDiagram from "@/components/ArchDiagram";
 import Cover from "@/components/Cover";
-import GitDiagramView from "@/components/GitDiagramView";
-import { gitdiagrams } from "@/gitdiagrams";
+import SystemDesign from "@/components/SystemDesign";
+import { systems } from "@/lib/systems";
 import { TLink } from "@/components/Transition";
 import Reveal from "@/components/Reveal";
 import NotFound from "@/pages/NotFound";
 import PinnLab from "@/components/PinnLab";
 
 function DiagramTabs({ p }: { p: (typeof projects)[number] }) {
-  const gd = gitdiagrams[p.repos[0]];
-  const [tab, setTab] = useState<"gitdiagram" | "map">("map");
+  const sys = systems[p.slug];
+  const [tab, setTab] = useState<"system" | "code">(sys ? "system" : "code");
   const tabs = [
-    { id: "map" as const, label: "Interactive map" },
-    ...(gd ? [{ id: "gitdiagram" as const, label: "GitDiagram" }] : []),
+    ...(sys ? [{ id: "system" as const, label: "System design" }] : []),
+    { id: "code" as const, label: "Code map" },
   ];
   return (
     <div className="mt-10">
@@ -39,8 +39,8 @@ function DiagramTabs({ p }: { p: (typeof projects)[number] }) {
           ))}
         </div>
       )}
-      {tab === "gitdiagram" && gd ? (
-        <GitDiagramView repo={p.repos[0]} diagram={gd} />
+      {tab === "system" && sys ? (
+        <SystemDesign sys={sys} />
       ) : (
         <div className="rounded-3xl border border-edge bg-panel/60 p-4 md:p-8">
           <ArchDiagram diagram={p.diagram} />
@@ -160,7 +160,7 @@ export default function Project() {
             <h2 className="font-bold semi text-[clamp(2rem,4.4vw,4rem)] leading-[0.92] tracking-[-0.01em]">
               How it&apos;s <span className="font-serif italic font-normal text-saffron">wired</span>
             </h2>
-            <span className="label text-mute">Interactive map · GitDiagram</span>
+            <span className="label text-mute">System design · Code map</span>
           </div>
         </div>
         <DiagramTabs key={slug} p={p} />

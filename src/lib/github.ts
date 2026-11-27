@@ -5,4 +5,3 @@ export const ghRepo = (repo: string) => (repo.includes("/") ? repo : `${GH_USER}
 export const repoName = (repo: string) => repo.split("/").pop()!;
 export const repoUrl = (repo: string) => `https://github.com/${ghRepo(repo)}`;
 export const fileUrl = (repo: string, path: string) => `${repoUrl(repo)}/blob/HEAD/${path}`;
-export const gitdiagramUrl = (repo: string) => `https://gitdiagram.com/${ghRepo(repo)}`;

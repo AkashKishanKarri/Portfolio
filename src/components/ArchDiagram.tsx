@@ -78,7 +78,7 @@ function groupBox(d: Diagram, ids: string[]) {
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 
-export { fileUrl, gitdiagramUrl } from "@/lib/github";
+export { fileUrl } from "@/lib/github";
 
 export default function ArchDiagram({ diagram, compact = false, className = "" }: { diagram: Diagram; compact?: boolean; className?: string }) {
   const svg = useRef<SVGSVGElement>(null);
